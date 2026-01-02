@@ -1,0 +1,88 @@
+<%- include("header.ejs") %>
+
+    <div class="container game-display">
+        <h1 class="title">Smoke Challange<br>Stop Watch</h1>
+        <h2 class="high-score"></h2>
+        <h2 class="score"></h2>
+        <div id="time" class="time">
+            <span class="digit" id="hr">00</span>
+            <span class="txt">Hr</span>
+            <span class="digit" id="min">00</span>
+            <span class="txt">Min</span>
+            <span class="digit" id="sec">00</span>
+            <span class="txt">Sec</span>
+            <span class="digit" id="ms">00</span>
+            <span class="txt">Ms</span>
+        </div>
+        <div id="buttons">
+            <button class="btn style" id="start">START</button>
+    </div>
+</div>
+
+
+<script>
+    let hours = 0;
+    let minutes = 0;
+    let seconds = 0;
+    let miliseconds = 0;
+    let timer = null;
+    let currentScore = 0;
+    let currentHighScore = 0;
+    const hSpan = document.getElementById("hr");
+    const mSpan = document.getElementById("min");
+    const sSpan = document.getElementById("sec");
+    const msSpan = document.getElementById("ms");
+    const button = document.querySelector("button");
+    const highScore = document.querySelector(".high-score")
+    const score = document.querySelector(".score")
+
+    function resetTime() {
+        hours = 0;
+        minutes = 0;
+        seconds = 0;
+        miliseconds = 0;
+
+        hSpan.textContent = "00";
+        mSpan.textContent = "00";
+        sSpan.textContent = "00";
+        msSpan.textContent = "00";
+    };
+
+    button.addEventListener("click", function(){
+        if (timer !== null) {
+            currentScore = hours + minutes + seconds;
+            if (currentScore > currentHighScore) {
+                currentHighScore = currentScore;
+                highScore.textContent = String("HIGH SCORE: " + hours + ":" + minutes + ":" + seconds)
+                score.textContent = String("CURRENT SCORE: " + hours + ":" + minutes + ":" + seconds)
+            } else {
+                score.textContent = String("CURRENT SCORE: " + hours + ":" + minutes + ":" + seconds)
+            }
+            
+            clearInterval(timer);
+            timer = null;
+        };
+        resetTime();
+
+        timer = setInterval(()=>{
+            miliseconds += 10;
+            if (miliseconds === 1000) {
+                miliseconds = 0;
+                seconds++;
+            }
+            if (seconds === 60) {
+                seconds = 0;
+                minutes++;
+            }
+            if (minutes === 60) {
+                minutes = 0;
+                hours++;
+            }
+            hSpan.textContent = String(hours).padStart(2, "0");
+            mSpan.textContent = String(minutes).padStart(2, "0");
+            sSpan.textContent = String(seconds).padStart(2, "0");
+            msSpan.textContent = String(miliseconds).padStart(2, "0");
+        }, 10);
+    });
+</script>
+<%- include("footer.ejs") %>

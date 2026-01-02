@@ -1,0 +1,83 @@
+html {
+    width: 100vw;
+    height: auto;
+    background-image: url(images/bg.jpg);
+    background-repeat: no-repeat;
+    background-size: 100%;
+}
+
+.game-display {
+    text-align: center;
+    width: 50%;
+    margin-left: 25%;
+    margin-right: 25%;
+    margin-top: 10%;
+}
+
+.game-display .title {
+    font-family: "Barrio", system-ui;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: 3px;
+    word-spacing: 6px;
+    color: antiquewhite;
+    font-size: 50px;
+}
+
+.game-display h3 {
+    font-family: "Barrio", system-ui;
+    font-weight: 400;
+    font-style: normal;
+    color: antiquewhite;
+   font-size: 30px;
+}
+
+.game-display .par {
+    font-family: "Barrio", system-ui;
+    font-weight: 400;
+    font-style: normal;
+    color: antiquewhite;
+    font-size: 20px;
+}
+
+.game-display button {
+    font-family: "Barrio", system-ui;
+    font-weight: 400;
+    font-style: normal;
+    height: 40px;
+    margin:5px;
+}
+
+.time {
+    font-family: "Barrio", system-ui;
+    font-weight: 400;
+    font-style: normal;
+    color: antiquewhite;
+    font-size: 50px
+}
+
+.style {
+    font-family: "Barrio", system-ui;
+    font-weight: 400;
+    font-style: normal;
+}
+
+a {
+    text-decoration: none !important;
+}
+
+.score {
+    font-family: "Barrio", system-ui;
+    font-weight: 400;
+    font-style: normal;
+    color: antiquewhite;
+    font-size: 40px;
+}
+
+.high-score {
+    font-family: "Barrio", system-ui;
+    font-weight: 400;
+    font-style: normal;
+    color: antiquewhite;
+    font-size: 40px;
+}
